@@ -1,0 +1,53 @@
+# ============================================================
+# VIVA Streaming Enhancer - Training Configuration
+# ============================================================
+
+# ---- Data ----
+clean_dir: data/LibriSpeech
+noise_dir: data/rirs_noises_raw/RIRS_NOISES/pointsource_noises
+rir_dir: data/rirs_noises_raw/RIRS_NOISES/real_rirs_isotropic_noises
+teacher_dir: null                     # phase 2: set to teacher output path
+sample_rate: 16000
+clip_duration_s: 4.0     # 400 frames @ 10ms hop
+batch_size: 32
+num_workers: 8
+val_split: 0.05
+
+# ---- Model ----
+fft_size: 512        # FFT bins — 257 unique freq bins
+hop_size: 160        # 10ms @ 16kHz — 50% overlap with win_size=320
+win_size: 512        # 32ms window
+# M variant: 8M params, still <20ms/chunk CPU, excellent quality ceiling
+crn_channels: [16, 32, 64, 128]
+conformer_dim: 256
+conformer_heads: 4
+conformer_layers: 6
+conformer_ff_mult: 4
+conv_kernel: 31      # Causal depthwise conv receptive field: 31 * 10ms = 310ms
+deep_filter_order: 5 # DF taps per subband (5 × 10ms = 50ms history)
+dropout: 0.1
+# Conformer is faster than GRU for short clips on CPU (attention is parallelisable,
+# GRU is sequential). Switch use_gru: true only if clips exceed 4s.
+use_gru: false
+
+# ---- Loss weights ----
+mr_stft_weight: 1.0  # Multi-resolution STFT (always on)
+si_snr_weight: 0.5   # SI-SNR against clean reference (always on)
+distill_weight: 1.0  # Teacher distillation (active when teacher_dir is set)
+wavlm_weight: 0.2    # WavLM feature loss (optional — slower, needs GPU)
+use_wavlm: false     # Set to true for phase 3 training
+
+# ---- Optimiser ----
+lr: 3.0e-4
+weight_decay: 1.0e-4
+warmup_steps: 2000
+max_grad_norm: 5.0
+
+# ---- Training schedule ----
+epochs: 100
+save_every: 5
+log_every: 100
+
+# ---- Paths ----
+checkpoint_dir: checkpoints
+resume: null   # e.g. checkpoints/epoch_0049.pt

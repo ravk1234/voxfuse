@@ -1,0 +1,42 @@
+# Large data files (raw datasets and model weights)
+data/LibriSpeech/
+data/rirs_noises_raw/
+data/rirs_noises.zip
+data/dev-clean.tar.gz
+data/test-clean.tar.gz
+data/clean_speech/
+data/noise/
+data/rir/
+data/teacher_outputs/
+checkpoints/
+*.pt
+*.onnx
+*.wav
+*.flac
+*.mp3
+*.tar.gz
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Logs
+*.log
+train.log
+
+# Torch inductor cache
+/tmp/torchinductor_*
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
