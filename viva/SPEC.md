@@ -4,6 +4,37 @@ A real-time streaming speech enhancement system targeting Krisp VIVA quality at 
 
 ---
 
+## Status
+
+### Done ✅
+- [x] Student model — CRN encoder + causal Conformer (Flash Attention) + Deep Filter head (11.2M params)
+- [x] Streaming inference — `StreamingState` wrapper, 20ms chunks, configurable lookahead
+- [x] Loss functions — MR-STFT, SI-SNR, distillation stub, WavLM stub
+- [x] URGENT-style augmentation pipeline — noise, reverb, clipping, packet loss, bandwidth limit, wind noise
+- [x] Training loop — AdamW + warmup-cosine LR, AMP, TF32, Flash Attention on L4
+- [x] ONNX export script with INT8 quantisation
+- [x] **Phase 1 training** — 5 epochs, LibriSpeech + OpenSLR noise/RIRs, val loss 18.41 → 10.60
+- [x] `checkpoints/best.pt` saved (epoch 4)
+- [x] SPEC.md + README pushed to GitHub (`ravk1234/voxfuse`)
+
+### In Progress 🔄
+- [ ] Phase 2 — Build GAP-URGENet teacher
+  - [ ] Generative branch: WavLM-Base encoder + adapter
+  - [ ] HiFi-GAN vocoder (load pre-trained, fine-tune)
+  - [ ] Fusion module (learned per-frame soft weighting)
+  - [ ] Bandwidth extension post-filter
+
+### Up Next 🔜
+- [ ] Phase 2 — Generate teacher outputs for all 6,889 LibriSpeech files (~20 min on L4)
+- [ ] Phase 2 — Resume student training from `best.pt` with distillation loss (50 epochs, ~1h)
+- [ ] Phase 3 — WavLM feature loss for phonetic/semantic alignment
+- [ ] UniPASE teacher — WavLM-Large + HiFi-GAN + PostNet (higher quality ceiling)
+- [ ] DNS5 full dataset — 500h+ clean speech, 180h noise (major quality jump)
+- [ ] ONNX export + RTF validation on CPU after Phase 2
+- [ ] WebRTC integration — ONNX Runtime C++ plugin, 20ms chunk I/O
+
+---
+
 ## Goal
 
 Build an open-source alternative to Krisp VIVA that achieves:
